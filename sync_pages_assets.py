@@ -58,7 +58,7 @@ import urllib.request
 BASE = "https://hongguo-desktop-client.pages.dev/app/"
 TIMEOUT = 30
 RETRIES = 4
-UA = "hongguo-tv-mirror/1 (+github actions)"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
 
 # 单个文件的总预算（秒）。国外 runner 几百毫秒就完事；本机联通直连实测只有 ~580 B/s，
 # 165 KB 的 boot.js 要五分多钟 —— 所以超时必须按"总时长"算，不能按"一次 read 超时"算，
