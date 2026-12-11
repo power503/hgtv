@@ -9,8 +9,8 @@
   },
   "boot": {
     "file": "app/boot-da5f9bdbc13f.js",
-    "sha256": "0832659faa08e8de7f38012cc1b3f5e6bfd4408b40a53f620db6b2787fcc1577",
-    "size": 165610,
+    "sha256": "0284a0d17e92e307a79f6510eed074f44265e308bba078e1a1fa5fd9fb34d928",
+    "size": 165745,
     "sourcesRewritten": 3
   },
   "domains": [
@@ -45,8 +45,8 @@
     "size": 30944
   },
   "environment": "production",
-  "fetchedAt": "2026-12-11T11:15:59Z",
-  "mirrorBase": "https://power503.github.io/hgtv",
+  "fetchedAt": "2026-12-11T12:02:12Z",
+  "mirrorBase": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/power503/hgtv/main",
   "serviceId": "hongguo-client-api",
   "upstream": "https://hongguo-desktop-client.pages.dev/app/"
 }
