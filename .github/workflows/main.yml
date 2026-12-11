@@ -31,10 +31,14 @@ jobs:
           python-version: "3.11"
 
       - name: 取回并落盘
-        # --mirror-base auto 会把 boot.js 里 sources 的域名改写成本仓库的 Pages 地址，
-        # 这样 App 取 domains 时也不用再碰 pages.dev。
-        # 不想要这层改写就去掉这个参数（App 仍会回原站取 domains）。
-        run: python3 sync_pages_assets.py --out . --mirror-base auto
+        # 镜像对外地址刻意**不用** `auto`：auto 推的是 https://<owner>.github.io/<repo>，
+        # 而本仓库没开 Pages（国内 github.io 也不稳）。
+        # 这里用「反代 + raw」前缀，镜像版 boot.js 里的 sources 会指向同一前缀，
+        # App 取 domains 时就不用再碰原站；反代打不通时 App 那边会自动换到其余候选
+        # （见 nativeapp/PlaybackRuleUpdate.kt 的 WEB_MIRRORS），换反代只改这一行。
+        run: |
+          python3 sync_pages_assets.py --out . \
+            --mirror-base "https://v4.gh-proxy.org/https://raw.githubusercontent.com/${{ github.repository }}/main"
 
       - name: 有变化就提交
         run: |
