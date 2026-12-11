@@ -1,0 +1,52 @@
+{
+  "appId": "com.hongguo.clients",
+  "artifact": {
+    "file": "app/algorithm-builtin-a14e367ef8b1.json",
+    "revision": 5,
+    "sha256": "a14e367ef8b13cd07d9c7421836349c2f986b2be8b31a4cac312fdac5ca0a17f",
+    "size": 21238,
+    "version": "playback-20261124.1"
+  },
+  "boot": {
+    "file": "app/boot-da5f9bdbc13f.js",
+    "sha256": "0832659faa08e8de7f38012cc1b3f5e6bfd4408b40a53f620db6b2787fcc1577",
+    "size": 165610,
+    "sourcesRewritten": 3
+  },
+  "domains": [
+    {
+      "file": "domains/cf-pages-r2.txt",
+      "id": "cf-pages-r2",
+      "sha256": "3c7ea8cdb2b76ec3779680f221d84c010f6ff490c01152425a91d6911e7cd0dc",
+      "size": 633,
+      "source": "https://hongguo-client-bootstrap.pages.dev/domains.v1.txt",
+      "tier": 1
+    },
+    {
+      "file": "domains/github-pages.txt",
+      "id": "github-pages",
+      "sha256": "bcdf346e8ac1515e16b2696751299c4ed74ed12a4557a60ee1fa9c0ce8a4ae99",
+      "size": 633,
+      "source": "https://ilikevideo.github.io/hongguo-client-bootstrap/domains.v1.txt",
+      "tier": 2
+    },
+    {
+      "file": "domains/github-raw.txt",
+      "id": "github-raw",
+      "sha256": "bcdf346e8ac1515e16b2696751299c4ed74ed12a4557a60ee1fa9c0ce8a4ae99",
+      "size": 633,
+      "source": "https://raw.githubusercontent.com/ILikeVideo/hongguo-client-bootstrap/main/domains.v1.txt",
+      "tier": 3
+    }
+  ],
+  "entry": {
+    "file": "app/index.html",
+    "sha256": "1f8c4858a0d898ee51b60e1bbebc179ecdac0dd147c3bf17c17a5ce098aaa4fa",
+    "size": 30944
+  },
+  "environment": "production",
+  "fetchedAt": "2026-12-11T11:15:59Z",
+  "mirrorBase": "https://power503.github.io/hgtv",
+  "serviceId": "hongguo-client-api",
+  "upstream": "https://hongguo-desktop-client.pages.dev/app/"
+}
