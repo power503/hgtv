@@ -1,0 +1,55 @@
+name: sync-pages-assets
+
+# 每 12 小时去 pages.dev 取一次那 4 个文件，放到仓库里。
+# runner 在国外，到 pages.dev 是正常速度；国内直连只有 ~300 B/s，靠它同步不现实。
+#
+# 前置：仓库 Settings → Pages → Source 选 "Deploy from a branch"，分支 main、目录 / (root)。
+# 这样 <owner>.github.io/<repo>/app/index.html 就能直接访问，镜像地址也就不用手填了。
+
+on:
+  schedule:
+    # 每 12 小时一次。cron 是 UTC：01:17 / 13:17 UTC = 北京时间 09:17 / 21:17。
+    # 避开整点（GitHub 的定时任务在整点最挤，常被推迟十几分钟）。
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-pages-assets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 取回并落盘
+        # --mirror-base auto 会把 boot.js 里 sources 的域名改写成本仓库的 Pages 地址，
+        # 这样 App 取 domains 时也不用再碰 pages.dev。
+        # 不想要这层改写就去掉这个参数（App 仍会回原站取 domains）。
+        run: python3 sync_pages_assets.py --out . --mirror-base auto
+
+      - name: 有变化就提交
+        run: |
+          set -e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app domains manifest.json
+          if git diff --cached --quiet; then
+            echo "上游没变，跳过提交"
+            exit 0
+          fi
+          git commit -m "sync: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
+
+      - name: 摘要
+        if: always()
+        run: |
+          test -f manifest.json && cat manifest.json || echo "没有 manifest.json（本次同步失败）"
