@@ -34,10 +34,13 @@
 ## 用法
 
     python3 sync_pages_assets.py                       # 产出到仓库根，不改写 sources
-    python3 sync_pages_assets.py --mirror-base auto    # 自动用 https://<owner>.github.io/<repo>
-    python3 sync_pages_assets.py --mirror-base https://me.github.io/hg-mirror --dry-run
+    # 推荐：反代 + raw（不需要开 Pages，国内也能取）
+    python3 sync_pages_assets.py --mirror-base \\
+        "https://v4.gh-proxy.org/https://raw.githubusercontent.com/owner/repo/main"
+    python3 sync_pages_assets.py --mirror-base auto --dry-run   # auto = https://<owner>.github.io/<repo>
 
-`auto` 从环境变量 `GITHUB_REPOSITORY`（Actions 自带，形如 `owner/repo`）推出来。
+`auto` 从环境变量 `GITHUB_REPOSITORY`（Actions 自带，形如 `owner/repo`）推出来，
+但那要求仓库**开了 GitHub Pages**；没开 Pages 就老老实实给反代前缀。
 """
 
 import argparse
