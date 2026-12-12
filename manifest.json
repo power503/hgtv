@@ -45,7 +45,7 @@
     "size": 30944
   },
   "environment": "production",
-  "fetchedAt": "2026-12-11T12:02:12Z",
+  "fetchedAt": "2026-12-12T05:57:16Z",
   "mirrorBase": "https://v4.gh-proxy.org/https://raw.githubusercontent.com/power503/hgtv/main",
   "serviceId": "hongguo-client-api",
   "upstream": "https://hongguo-desktop-client.pages.dev/app/"
